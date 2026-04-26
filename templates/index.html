@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Aakash NEPSE AI</title>
+<style>
+body{background:#0b0f19;color:white;font-family:Arial;text-align:center;}
+input,button{padding:10px;margin:10px;}
+#result{margin-top:20px;background:#1c2333;padding:20px;}
+</style>
+</head>
+<body>
+
+<h1>NEPSE AI</h1>
+
+<input id='stock' placeholder='Enter stock'/>
+<button onclick='analyze()'>Analyze</button>
+
+<div id='result'></div>
+
+<script>
+async function analyze(){
+let stock=document.getElementById('stock').value;
+
+let res=await fetch('/api/analyze',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({stock})
+});
+
+let data=await res.json();
+
+document.getElementById('result').innerHTML=
+`<h2>${data.symbol}</h2>
+<p>Price:${data.ltp}</p>
+<p>Prediction:${data.ml_prediction}</p>
+<h2>${data.signal}</h2>`;
+}
+</script>
+
+</body>
+</html>
